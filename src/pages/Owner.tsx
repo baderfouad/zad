@@ -1,6 +1,8 @@
 import { DemoFlag } from '../components/Layout';
 import { DonateButton } from '../components/Donate';
 import { Plate } from '../components/Plate';
+import { DishArt, artForService } from '../components/DishArt';
+import { Hand } from '../components/Hand';
 import { useCountUp } from '../state/useCountUp';
 import { Rich } from '../components/Rich';
 import { Week } from '../components/Week';
@@ -34,10 +36,17 @@ export function Owner() {
         </div>
 
         <section className="o-answer pop" aria-live="polite" aria-atomic="true">
+          <span className="art"><DishArt kind={artForService(v.venue.kind === 'buffet' ? 'Lunch' : 'All day')} tone="sand" /></span>
           <p className="when plan-bar">
             <span>{fill(v.isTomorrow ? t.oWhen : t.planFor, { d: fmtDate(lang, v.target, { weekday: 'long', day: 'numeric', month: 'long' }) })}</span>
             {!v.isTomorrow && <button type="button" className="linkbtn" onClick={() => setScenario({ target: null, occasion: null, guests: null })}>{t.backTomorrow}</button>}
           </p>
+          {Math.abs(diff) >= 0.5 && (
+            <span className="sticker" aria-hidden="true">
+              {fill(diff > 0 ? t.stickerLess : t.stickerMore, { kg: n(Math.abs(diff)) })}
+              <small>{t.stickerSub}</small>
+            </span>
+          )}
           <h1>{t.oCook}</h1>
           <p className="big num"><span aria-hidden="true">{n(shown)}</span><span className="sr">{n(v.totalKg)}</span><small>{t.kgLong}</small></p>
           <p className="for"><Rich s={t.oGuestsLine} v={{ n: n(v.guests) }} />{v.occ.id !== 'none' && <> · {t.occ[v.occ.id] ?? v.occ.id}</>}</p>
@@ -66,6 +75,7 @@ export function Owner() {
         <section className="o-block left-box pop" style={{ animationDelay: '.1s' }} aria-labelledby="left-h">
           <h2 id="left-h">{t.oLeftH}</h2>
           <p>{left.safe > 0 ? <Rich s={t.oLeftP} v={{ kg: n(left.safe, 1), m: n(left.meals) }} /> : t.oLeftNone}</p>
+          {left.safe > 0 && <Hand text={t.handSend} />}
           <DonateButton />
           <a className="note" href={href('kitchen') + '#log'} onClick={(e) => { e.preventDefault(); setKitchenTab('plan'); location.hash = '#kitchen'; setTimeout(() => document.getElementById('log')?.scrollIntoView(), 50); }}>{t.oLeftEdit}</a>
         </section>
