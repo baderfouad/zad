@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react';
+import { setting } from '../data';
+import { phoneText } from './HifzPickup';
+import { digits, fill } from '../i18n/format';
 import { useApp } from '../state/AppState';
 import { href, type Route } from '../state/useRoute';
 import { Logo, Moon, Sun } from './Icons';
@@ -6,6 +9,16 @@ import { Logo, Moon, Sun } from './Icons';
 export function Layout({ route, children }: { route: Route; children: ReactNode }) {
   const { t, lang, setLang, theme, toggleTheme, data, venueId, setVenueId } = useApp();
   const routes: Route[] = ['about', 'owner', 'kitchen', 'data'];
+  // Zad's own contact details come from settings.csv; blank ones are hidden (never made up).
+  const get = (k: string) => (data ? (setting(data, k, 'all') ?? '').trim() : '');
+  const phone = get('contact_phone').replace(/[^\d+]/g, ''), email = get('contact_email');
+  const insta = get('contact_instagram').replace(/^@/, ''), school = get('contact_school');
+  const contacts = [
+    phone && { k: 'p', label: t.ftPhone, node: <a href={`tel:${phone.startsWith('+') ? phone : '+974' + phone}`} dir="ltr">{phone.length === 8 ? phoneText(lang, phone) : digits(lang, phone)}</a> },
+    email && { k: 'e', label: t.ftEmail, node: <span dir="ltr" className="sel">{email}</span> },
+    insta && { k: 'i', label: t.ftInsta, node: <a href={`https://instagram.com/${insta}`} target="_blank" rel="noopener noreferrer" dir="ltr">@{insta}</a> },
+    school && { k: 's', label: t.ftTeam, node: <span>{school}</span> },
+  ].filter(Boolean) as { k: string; label: string; node: JSX.Element }[];
   return (
     <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>{t.skip}</a>
@@ -42,11 +55,30 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
         </div>
       </header>
       <main id="main" tabIndex={-1}>{children}</main>
-      <footer>
+      <footer className="site-foot">
         <div className="wrap">
-          <div className="foot-row">
-            <p className="motto">{t.motto}</p>
-            <p>{t.foot}</p>
+          <div className="ft">
+            <div className="ft-about">
+              <span className="ft-logo"><span className="mark"><Logo /></span>{t.logo}</span>
+              <p>{t.ftAbout}</p>
+              <p className="ft-motto">{t.motto}</p>
+            </div>
+            <nav className="ft-col" aria-label={t.ftPages}>
+              <h2>{t.ftPages}</h2>
+              <ul>{routes.map((r) => <li key={r}><a href={href(r)}>{t.nav[r]}</a></li>)}</ul>
+            </nav>
+            <div className="ft-col">
+              <h2>{t.ftContact}</h2>
+              {contacts.length ? (
+                <dl>
+                  {contacts.map((c) => <div key={c.k}><dt>{c.label}</dt><dd>{c.node}</dd></div>)}
+                </dl>
+              ) : <p>{t.ftNoContact}</p>}
+            </div>
+          </div>
+          <div className="ft-bottom">
+            <span>{fill(t.ftCopy, { y: digits(lang, '2026') })}</span>
+            <span>{t.foot}</span>
           </div>
         </div>
       </footer>

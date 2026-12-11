@@ -1,2 +1,2 @@
-location_id,name_en,name_ar,address_en,address_ar,zone,street,building,area_en,area_ar,hotline,phone,email,x_handle,maps_query,source,checked
-hnc_main,Hifz Al Naama Center,مركز حفظ النعمة,"Al Dibal Street, Khalifa North, Doha","شارع الديبل، خليفة الشمالية، الدوحة",32,830,43,Khalifa North,خليفة الشمالية,44355555,44472626,info@hnc.qa,Hifz_qa,"Hifz Al Naema Center, Al Dibal Street, Khalifa North, Doha",https://hifzalnaema.com/en/index.php?page=contactus,2026-12-11
+location_id,name_en,name_ar,address_en,address_ar,zone,street,building,hotline,phone,email,x_handle,maps_query,source,checked
+hnc_main,Hifz Al Naama Center,مركز حفظ النعمة,"Al Dibal Street, Khalifa North, Doha",شارع الديبل، خليفة الشمالية، الدوحة,32,830,43,44355555,44472626,info@hnc.qa,Hifz_qa,"Hifz Al Naema Center, Al Dibal Street, Khalifa North, Doha",https://hifzalnaema.com/en/index.php?page=contactus,2026-12-11

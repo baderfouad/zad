@@ -10,3 +10,7 @@ temp_tomorrow_c,all,29,Expected temperature tomorrow in °C (affects restaurants
 pickup_by,all,22:30,Latest pickup time for a donation (24-hour clock)
 hifz_url,all,,TODO(source): official Hifz Al Naama website. Leave blank to hide the link.
 weekend_days,all,Friday;Saturday,Qatar's weekend. Shown in the week view; its effect is learned from history.csv
+contact_phone,all,,Zad team phone shown in the footer (digits). Leave blank to hide.
+contact_email,all,,Zad team email shown in the footer. Leave blank to hide.
+contact_instagram,all,,Instagram handle without @ shown in the footer. Leave blank to hide.
+contact_school,all,,School or team name shown in the footer. Leave blank to hide.
