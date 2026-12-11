@@ -77,7 +77,7 @@ export function Owner() {
           <p>{left.safe > 0 ? <Rich s={t.oLeftP} v={{ kg: n(left.safe, 1), m: n(left.meals) }} /> : t.oLeftNone}</p>
           {left.safe > 0 && <Hand text={t.handSend} />}
           <DonateButton />
-          <a className="note" href={href('kitchen') + '#log'} onClick={(e) => { e.preventDefault(); setKitchenTab('plan'); location.hash = '#kitchen'; setTimeout(() => document.getElementById('log')?.scrollIntoView(), 50); }}>{t.oLeftEdit}</a>
+          <a className="note" href={href('kitchen') + '#log'} onClick={(e) => { e.preventDefault(); setKitchenTab('after'); location.hash = '#kitchen'; setTimeout(() => document.getElementById('log')?.scrollIntoView(), 50); }}>{t.oLeftEdit}</a>
         </section>
 
         <section className="o-block more" aria-labelledby="more-h">
@@ -100,7 +100,7 @@ export function Owner() {
                 {v.venue.trend !== 1 && <li>{fill(t.srcTrend, { p: signedPct((v.venue.trend - 1) * 100) })}</li>}
                 <li className="res"><Rich s={t.srcResult} v={{ n: n(v.guests) }} /></li>
               </ol>
-              <a className="note" href={href('kitchen')} onClick={() => setKitchenTab('forecast')}>{t.srcMore}</a>
+              <a className="note" href={href('kitchen')} onClick={() => setKitchenTab('predict')}>{t.srcMore}</a>
             </div>
           </details>
           <details>

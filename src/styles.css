@@ -569,3 +569,28 @@ h1 { font-family: var(--f-kufi); font-weight: 900; letter-spacing: -.015em; line
 .data-page .up-row label.btn { background: var(--band); color: var(--on-band); }
 .o-answer .when { padding-inline-end: 130px; }
 @media (max-width: 560px) { .o-answer .when { padding-inline-end: 104px; } }
+
+/* ---------- Kitchen: organised by the chef's day ---------- */
+.kitchen > .tabs { flex-wrap: wrap; max-width: 100%; }
+.kpirow { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--gap); }
+.tl.span3 { grid-column: span 3; }
+.stations { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.st-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 6px 20px; padding-inline: 4px; }
+.st-head h2 { font-family: var(--f-kufi); font-weight: 800; font-size: 1.25rem; }
+.st-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--gap); align-items: start; }
+.st-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.st-title h3 { font-size: 1.05rem; }
+.st-title b { font-family: var(--f-kufi); font-weight: 900; font-size: 1.3rem; color: var(--maroon); }
+.st .hb .r { grid-template-columns: minmax(90px, 36%) 1fr; }
+table.log.prep tr.st-row th { text-align: start; background: var(--field); color: var(--ink); font-size: .85rem; padding: 8px 10px; border-radius: 0; }
+table.log.prep th.num, table.log.prep td.num { text-align: end; }
+@media (max-width: 980px) { .tl.span3 { grid-column: 1 / -1; } }
+.tl.kpi { align-self: start; }
+@media (max-width: 560px) {
+  .kpirow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .kpirow .tl.kpi { padding: 12px 10px; border-radius: 16px; }
+  .kpirow .tl.kpi h2 { font-size: .74rem; line-height: 1.25; }
+  .kpirow .tl .big2 { font-size: 1.55rem; }
+  .kpirow .tl .big2 small { display: block; margin: 0; font-size: .7rem; }
+  .kpirow .tl .sub { font-size: .68rem; }
+}

@@ -80,3 +80,15 @@ export function briefGroups(plan: DishPlan[], kind: Venue['kind']): BriefGroup[]
     return g;
   });
 }
+
+export const STATION_ORDER: Dish['station'][] = ['Hot line', 'Grill', 'Cold', 'Bakery', 'Pastry'];
+
+/** Tomorrow's plan grouped by kitchen station (hot line first), dishes biggest first within each station. */
+export function byStation(plan: DishPlan[]) {
+  return STATION_ORDER
+    .map((station) => {
+      const dishes = plan.filter((p) => p.dish.station === station).sort((a, b) => b.fcKg - a.fcKg);
+      return { station, dishes, kg: sum(dishes.map((d) => d.fcKg)), usualKg: sum(dishes.map((d) => d.usualKg)) };
+    })
+    .filter((g) => g.dishes.length > 0);
+}

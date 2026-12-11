@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { csv, loadFixture } from '../../test-utils';
-import { addDays, briefGroups, computeVenue, eventOn, explainGuests, parseWeekend, upcoming, fitLinear, planDishes, solve, weatherFactor } from '..';
+import { addDays, briefGroups, byStation, computeVenue, eventOn, explainGuests, parseWeekend, upcoming, fitLinear, planDishes, solve, weatherFactor } from '..';
 
 describe('linear algebra', () => {
   it('solves a small system', () => {
@@ -150,5 +150,16 @@ describe("Qatar's calendar", () => {
   it('ignores a planned date that is not in the future', () => {
     const v = computeVenue(d, 'hotel', { ...auto, target: '2026-11-01' })!;
     expect(v.target).toBe(v.tomorrow);
+  });
+});
+
+describe('prep by station', () => {
+  it('groups every dish once, in kitchen order, and keeps the total', () => {
+    const v = computeVenue(loadFixture(), 'hotel', { occasion: 'none', guests: null, tempC: null, target: null })!;
+    const g = byStation(v.plan);
+    expect(g.map((x) => x.station)).toEqual(['Hot line', 'Grill', 'Cold', 'Bakery', 'Pastry']);
+    expect(g.reduce((a, x) => a + x.dishes.length, 0)).toBe(v.plan.length);
+    expect(g.reduce((a, x) => a + x.kg, 0)).toBeCloseTo(v.totalKg);
+    expect(g[0].dishes[0].fcKg).toBeGreaterThanOrEqual(g[0].dishes[1].fcKg);
   });
 });

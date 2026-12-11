@@ -8,7 +8,7 @@ A student research prototype. **All businesses and numbers are sample data.**
 |---|---|---|
 | About | `#about` | Judges: the story in under a minute, with a live "tomorrow's prep ticket" |
 | Owner | `#owner` | The owner, on a phone, in Arabic: "Tomorrow, cook about X kg", what to tell the kitchen, savings and the donate button; the rest folds under "More details" |
-| Kitchen | `#kitchen` | Head chef: three tabs. Plan (prep by dish, cooking plan, leftover log), Insights (waste and savings), Forecast (week, calendar, "Why this number?", model accuracy) |
+| Kitchen | `#kitchen` | Head chef, tabs that follow the kitchen's day: Before service (prep by station, 7-day guests), During service (cooking plan by batch), After service (leftover log, donate, nearest Hifz Al Naama), Performance (waste and savings), How Zad predicts ("Why this number?", model accuracy, Qatar's calendar) |
 | Data | `#data` | Every CSV as a table, data warnings, and a session-only CSV upload |
 
 Arabic (RTL) is the default; English is one tap away. Venue, language and theme are remembered. It works offline after the first visit.

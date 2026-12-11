@@ -6,7 +6,7 @@ import { Week } from '../components/Week';
 import { Upcoming } from '../components/Upcoming';
 import { HifzNearest } from '../components/HifzNearest';
 import { leftoverTotals } from '../data/derive';
-import { FEATURES, type VenueView } from '../forecast';
+import { byStation, FEATURES, type VenueView } from '../forecast';
 import { fill, fmtDate, parseDigits, weekdayName } from '../i18n/format';
 import { useApp } from '../state/AppState';
 import { getKitchenTab, KITCHEN_TABS, setKitchenTab, type KitchenTab } from '../state/kitchenTab';
@@ -61,15 +61,26 @@ export function Kitchen() {
       </div>
 
       <div className="bi" id="kpanel" role="tabpanel" aria-labelledby={`ktab-${tab}`}>
-        {tab === 'plan' && (
+        {tab === 'before' && (
           <>
-            <GuestsKpi v={v} />
-            <PrepKpi v={v} />
-            <SaveKpi v={v} />
+            <div className="kpirow">
+              <GuestsKpi v={v} />
+              <PrepKpi v={v} />
+              <SaveKpi v={v} />
+            </div>
+            <StationTiles v={v} />
+            <section className="tl span4" aria-labelledby="wk-h">
+              <h2 id="wk-h">{t.weekH}</h2>
+              <p className="sub">{t.weekPlanS}</p>
+              <Week days={v.week} />
+            </section>
+          </>
+        )}
+        {tab === 'during' && <CookingPlan v={v} />}
+        {tab === 'after' && (
+          <>
             <LeftTile />
-            <DishTile v={v} />
             <LeftoverLog v={v} />
-            <PrepSheet v={v} />
             <section className="tl span4" aria-labelledby="near-h">
               <h2 id="near-h">{t.nearH}</h2>
               <p className="sub">{t.nearS}</p>
@@ -77,7 +88,7 @@ export function Kitchen() {
             </section>
           </>
         )}
-        {tab === 'insights' && (
+        {tab === 'performance' && (
           <>
             <WasteKpi v={v} />
             <SavedKpi v={v} />
@@ -88,17 +99,12 @@ export function Kitchen() {
             <SourcesTile v={v} />
           </>
         )}
-        {tab === 'forecast' && (
+        {tab === 'predict' && (
           <>
-            <section className="tl span2" aria-labelledby="wk-h">
-              <h2 id="wk-h">{t.weekH}</h2>
-              <p className="sub">{t.weekTileS}</p>
-              <Week days={v.week} />
-            </section>
-            <AccuracyTile v={v} />
             <WhyPanel v={v} />
             <MlPanel v={v} />
-            <section className="tl span4" aria-labelledby="cal-h">
+            <AccuracyTile v={v} />
+            <section className="tl span2" aria-labelledby="cal-h">
               <h2 id="cal-h">{t.calH}</h2>
               <p className="sub">{t.calS}</p>
               <Upcoming v={v} compact />
@@ -148,40 +154,45 @@ function PrepDayKpi({ v }: { v: VenueView }) {
   return <Kpi id="k7" label={t.kpiPrepDay} sub={fill(t.kpiPrepDayS, { a: n(v.savings.avgPreparedBeforeKg) })} value={n(v.savings.avgPreparedWithKg)} unit={t.kg} />;
 }
 
-function DishTile({ v }: { v: VenueView }) {
+/** Tomorrow's prep, one tile per station so each cook sees their own list. */
+function StationTiles({ v }: { v: VenueView }) {
   const { t, n, lang } = useApp();
-  const services = [...new Set(v.plan.map((p) => p.dish.service))];
-  const [svc, setSvc] = useState<string>('all');
-  const rows = v.plan.filter((p) => svc === 'all' || p.dish.service === svc).sort((a, b) => b.fcKg - a.fcKg);
+  const groups = byStation(v.plan);
   const max = Math.max(...v.plan.map((p) => Math.max(p.usualKg, p.fcKg)), 1);
   return (
-    <section className="tl span2" aria-labelledby="dish-h">
-      <h2 id="dish-h">{t.dishH}</h2>
-      <p className="sub">{t.dishS}</p>
-      <div className="legend">
-        <span><i style={{ background: 'var(--palm)' }} />{t.lgZad}</span>
-        <span><i style={{ background: 'var(--line)' }} />{t.lgUsual}</span>
-      </div>
-      {services.length > 1 && (
-        <div className="seg" role="group" aria-label={t.cDish}>
-          {['all', ...services].map((s) => (
-            <button key={s} type="button" aria-pressed={svc === s} onClick={() => setSvc(s)}>{s === 'all' ? t.all : t.service[s]}</button>
-          ))}
+    <section className="span4 stations" aria-labelledby="st-h">
+      <div className="st-head">
+        <div>
+          <h2 id="st-h">{t.stH}</h2>
+          <p className="sub">{t.stS}</p>
         </div>
-      )}
-      <div className="hb">
-        {rows.map((p) => (
-          <div className="r" key={p.dish.id}>
-            <div className="nm">{lang === 'ar' ? p.dish.nameAr : p.dish.nameEn}<small>{t.station[p.dish.station]}</small></div>
-            <div className="bars">
-              <div className="b z" style={{ width: `${(p.fcKg / max) * 100}%` }} />
-              <div className="b u" style={{ width: `${(p.usualKg / max) * 100}%` }} />
-              <div className="lab"><span><b className="num">{n(p.fcKg, 1)} {t.kg}</b></span><span className="num">{t.lgUsual} {n(p.usualKg, 1)} {t.kg}</span></div>
+        <div className="legend">
+          <span><i style={{ background: 'var(--palm)' }} />{t.lgZad}</span>
+          <span><i style={{ background: 'var(--line)' }} />{t.lgUsual}</span>
+        </div>
+      </div>
+      <div className="st-grid">
+        {groups.map((g) => (
+          <section key={g.station} className="tl st" aria-label={t.station[g.station]}>
+            <div className="st-title">
+              <h3>{t.station[g.station]}</h3>
+              <b className="num">{fill(t.stTotal, { kg: n(g.kg) })}</b>
             </div>
-          </div>
+            <div className="hb">
+              {g.dishes.map((p) => (
+                <div className="r" key={p.dish.id}>
+                  <div className="nm">{lang === 'ar' ? p.dish.nameAr : p.dish.nameEn}<small>{t.service[p.dish.service]}</small></div>
+                  <div className="bars">
+                    <div className="b z" style={{ width: `${(p.fcKg / max) * 100}%` }} />
+                    <div className="b u" style={{ width: `${(p.usualKg / max) * 100}%` }} />
+                    <div className="lab"><b className="num">{n(p.fcKg, 1)} {t.kg}</b><span className="num">{fill(t.stUsual, { kg: n(p.usualKg, 1) })}</span></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
         ))}
       </div>
-      <p className="plan-note">{v.venue.kind === 'buffet' ? t.planBuffet : t.planAlacarte}</p>
     </section>
   );
 }
@@ -384,31 +395,43 @@ function MlPanel({ v }: { v: VenueView }) {
   );
 }
 
-function PrepSheet({ v }: { v: VenueView }) {
+/** What to cook when: a column per batch (buffet: opening, +60, +105 min; restaurant: lunch, dinner), grouped by station. */
+function CookingPlan({ v }: { v: VenueView }) {
   const { t, n, lang } = useApp();
+  const groups = byStation(v.plan);
+  const batches = v.plan[0]?.batches ?? [];
+  const batchTotal = (i: number) => v.plan.reduce((a, p) => a + (p.batches[i]?.kg ?? 0), 0);
   return (
-    <section className="tl span4" aria-labelledby="prep-h">
-      <h2 id="prep-h">{t.cPlan}</h2>
+    <section className="tl span4" aria-labelledby="cook-h">
+      <h2 id="cook-h">{t.cookH}</h2>
       <p className="sub">{v.venue.kind === 'buffet' ? t.planBuffet : t.planAlacarte}</p>
       <div className="log-wrap">
         <table className="log prep">
           <thead>
-            <tr><th scope="col">{t.cDish}</th><th scope="col">{t.cStation}</th><th scope="col">{t.cFc} ({t.kg})</th><th scope="col">{t.lgRange} ({t.kg})</th><th scope="col">{t.cUsual} ({t.kg})</th><th scope="col">{t.cPlan} ({t.kg})</th></tr>
+            <tr>
+              <th scope="col">{t.cDish}</th>
+              {batches.map((b) => <th key={b.when} scope="col" className="num">{t.batch[b.when]} ({t.kg})</th>)}
+              <th scope="col" className="num">{t.total} ({t.kg})</th>
+            </tr>
           </thead>
-          <tbody>
-            {v.plan.map((p) => (
-              <tr key={p.dish.id}>
-                <td className="nm">{lang === 'ar' ? p.dish.nameAr : p.dish.nameEn}<small>{t.service[p.dish.service]}</small></td>
-                <td>{t.station[p.dish.station]}</td>
-                <td className="num"><b>{n(p.fcKg, 1)}</b></td>
-                <td className="num">{n(p.lo, 1)}–{n(p.hi, 1)}</td>
-                <td className="num">{n(p.usualKg, 1)}</td>
-                <td className="num" style={{ fontSize: '.82rem' }}>{p.batches.map((b) => `${t.batch[b.when]} ${n(b.kg, 1)}`).join(' · ')}</td>
-              </tr>
-            ))}
-          </tbody>
+          {groups.map((g) => (
+            <tbody key={g.station}>
+              <tr className="st-row"><th scope="rowgroup" colSpan={batches.length + 2}>{t.station[g.station]} · {fill(t.stTotal, { kg: n(g.kg) })}</th></tr>
+              {g.dishes.map((p) => (
+                <tr key={p.dish.id}>
+                  <td className="nm">{lang === 'ar' ? p.dish.nameAr : p.dish.nameEn}<small>{t.service[p.dish.service]}</small></td>
+                  {p.batches.map((b) => <td key={b.when} className="num">{n(b.kg, 1)}</td>)}
+                  <td className="num"><b>{n(p.fcKg, 1)}</b></td>
+                </tr>
+              ))}
+            </tbody>
+          ))}
           <tfoot>
-            <tr><td>{t.total}</td><td /><td className="num">{n(v.totalKg, 1)}</td><td /><td className="num">{n(v.usualKg, 1)}</td><td /></tr>
+            <tr>
+              <td>{t.total}</td>
+              {batches.map((b, i) => <td key={b.when} className="num">{n(batchTotal(i), 1)}</td>)}
+              <td className="num">{n(v.totalKg, 1)}</td>
+            </tr>
           </tfoot>
         </table>
       </div>
@@ -422,7 +445,7 @@ function LeftoverLog({ v }: { v: VenueView }) {
   const tot = leftoverTotals(log);
   const dish = (id: string) => v.dishes.find((d) => d.id === id)!;
   return (
-    <section className="tl span2" id="log" aria-labelledby="log-h">
+    <section className="tl span3" id="log" aria-labelledby="log-h">
       <h2 id="log-h">{t.logH}</h2>
       <p className="sub">{t.logS}</p>
       <div className="log-wrap">
