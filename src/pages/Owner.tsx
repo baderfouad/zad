@@ -77,7 +77,6 @@ export function Owner() {
           <p>{left.safe > 0 ? <Rich s={t.oLeftP} v={{ kg: n(left.safe, 1), m: n(left.meals) }} /> : t.oLeftNone}</p>
           {left.safe > 0 && <Hand text={t.handSend} />}
           <DonateButton />
-          <a className="note" href={href('kitchen') + '#log'} onClick={(e) => { e.preventDefault(); setKitchenTab('after'); location.hash = '#kitchen'; setTimeout(() => document.getElementById('log')?.scrollIntoView(), 50); }}>{t.oLeftEdit}</a>
         </section>
 
         <section className="o-block more" aria-labelledby="more-h">

@@ -48,7 +48,7 @@ Tile colours (maroon, white, sand) are brand. Data colours carry meaning only: r
 
 ## Layout
 - About and Owner are bento grids (About: 4 columns, Owner: 2 columns with answer, savings, leftovers, kitchen brief and "More details"). One column under 560–860px.
-- Kitchen: five pill tabs following the chef's day: Before service (summary row, prep by station, week), During service (cooking plan by batch, grouped by station), After service (leftovers, donate, Hifz map), Performance, How Zad predicts. Tiles in a 4-column grid; 2 columns under 980px, 1 under 560px.
+- Kitchen: two pill tabs, Performance (before and with Zad dashboard) and How Zad predicts. Tiles in a 4-column grid; 2 columns under 980px, 1 under 560px.
 - Owner screens: big type, one idea per tile, touch targets of at least 48px.
 - Side gutter at least 16px, using `max(16px, env(safe-area-inset-*))`.
 
