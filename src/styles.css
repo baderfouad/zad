@@ -506,14 +506,15 @@ h1 { font-family: var(--f-kufi); font-weight: 900; letter-spacing: -.015em; line
 }
 
 /* ---------- Owner bento ---------- */
-.owner { max-width: 1080px; display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); grid-template-areas: "head head" "ans sav" "ans left" "brief brief" "more more"; }
+.owner { max-width: 1080px; display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); grid-template-areas: "head head" "ans sav" "ans left" "hifz hifz" "brief brief" "more more"; }
 .o-head { grid-area: head; }
 .o-answer { grid-area: ans; }
 .o-sav { grid-area: sav; }
 .left-box { grid-area: left; }
+.o-hifz { grid-area: hifz; background: var(--card); }
 .o-brief { grid-area: brief; }
 .o-block.more { grid-area: more; }
-@media (max-width: 860px) { .owner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "ans" "brief" "sav" "left" "more"; } }
+@media (max-width: 860px) { .owner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "ans" "brief" "sav" "left" "hifz" "more"; } }
 .o-answer, .o-block { border: 0; border-radius: var(--r-big); padding: clamp(18px, 2.4vw, 30px); }
 .o-answer { background: var(--card); position: relative; overflow: hidden; display: flex; flex-direction: column; }
 .o-answer h1 { font-family: var(--f-kufi); font-weight: 900; font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin-top: 8px; }

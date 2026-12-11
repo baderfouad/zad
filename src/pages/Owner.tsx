@@ -79,6 +79,12 @@ export function Owner() {
           <DonateButton />
         </section>
 
+        <section className="o-block o-hifz pop" style={{ animationDelay: '.12s' }} aria-labelledby="near-h">
+          <h2 id="near-h">{t.nearH}</h2>
+          <p className="hint">{t.nearS}</p>
+          <HifzNearest />
+        </section>
+
         <section className="o-block more" aria-labelledby="more-h">
           <h2 id="more-h">{t.moreH}</h2>
           <details>
@@ -132,13 +138,6 @@ export function Owner() {
               </div>
             </details>
           )}
-          <details>
-            <summary>{t.nearH}</summary>
-            <div className="fold">
-              <p className="hint">{t.nearS}</p>
-              <HifzNearest />
-            </div>
-          </details>
         </section>
       </div>
     </div>
