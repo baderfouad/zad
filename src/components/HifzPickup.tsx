@@ -67,13 +67,6 @@ export function HifzPickup() {
       <p className="note" aria-live="polite">{msg}</p>
 
       <div className="pk-grid">
-        {tot.safe > 0 && (
-          <section className="pk-box" aria-labelledby="pk-msg">
-            <h3 id="pk-msg">{t.pkMsgH}</h3>
-            <p className="note">{t.pkMsgS}</p>
-            <pre className="brief-text">{message}</pre>
-          </section>
-        )}
 
         <section className="pk-box" aria-labelledby="pk-centre">
           <h3 id="pk-centre">{t.pkCentreH}</h3>

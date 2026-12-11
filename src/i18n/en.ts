@@ -55,8 +55,6 @@ export const en: Dict = {
   pkDishes: 'dishes',
   pkBy: 'Pickup before',
   pkNone: 'No food safe to donate has been logged tonight. You can still contact the centre at any time.',
-  pkMsgH: 'Pickup request',
-  pkMsgS: 'Filled in with tonight\'s details. Read it out on the phone or send it by email.',
   pkCall: 'Call the hotline {p}',
   pkEmail: 'Send the request by email',
   pkCopy: 'Copy message',

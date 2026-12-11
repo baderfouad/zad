@@ -40,7 +40,7 @@ Tile colours (maroon, white, sand) are brand. Data colours carry meaning only: r
 
 ## Signature elements
 - **Floating pill header**: logo pill (maroon square mark), menu pill with the current page as a solid maroon pill, and a controls pill.
-- **Giant wordmark footer**: a maroon tile with a huge sand-gold "زاد" and the white serrated hoist of Qatar's flag at its start edge.
+- **Footer**: two small tiles: the motto (sand) and the sample-data note (white). No wordmark or flag.
 - **Big stats in brackets**: e.g. `( ٩٪ )` for waste with Zad, `( ٩٧٪ )` for accuracy.
 - **Sticker badges**: tilted sand (or maroon) ovals such as "٦٢ كغ أقل من المعتاد".
 - **Handwritten notes** with a dashed curved arrow, e.g. "ابدأ من هنا", "اضغط للإرسال". At most one per screen.

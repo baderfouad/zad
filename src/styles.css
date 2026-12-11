@@ -114,11 +114,7 @@ main { flex: 1; padding-block: 18px 40px; }
 
 /* ---------- footer: giant wordmark tile with the flag's serrated hoist ---------- */
 footer { padding-block: 0 max(20px, env(safe-area-inset-bottom)); }
-.foot-word { position: relative; background: var(--band); border-radius: var(--r-big); overflow: hidden; display: grid; place-items: center; min-height: clamp(150px, 22vw, 290px); }
-.foot-word b { font-family: var(--f-kufi); font-weight: 900; color: var(--sand); font-size: clamp(110px, 21vw, 290px); line-height: 1; padding-inline-start: 9%; letter-spacing: -.02em; }
-.foot-word .hoist { position: absolute; inset-block: 0; inset-inline-start: 0; width: clamp(54px, 9%, 110px); height: 100%; fill: var(--on-band); }
-[dir="rtl"] .foot-word .hoist { transform: scaleX(-1); }
-.foot-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr)); gap: var(--gap); margin-top: var(--gap); }
+.foot-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr)); gap: var(--gap); margin-top: 8px; }
 .foot-row > * { background: var(--card); border-radius: var(--r-card); padding: 16px 20px; font-size: .86rem; color: var(--ink2); }
 .foot-row .motto { background: var(--sand); color: var(--on-sand); font-family: var(--f-hand); font-size: 1.3rem; font-weight: 700; }
 .demo-flag { font-size: .8rem; color: var(--ink2); }
@@ -626,7 +622,6 @@ table.log.prep th.num, table.log.prep td.num { text-align: end; }
 .pk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; align-items: start; }
 .pk-box { background: var(--field); border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .pk-box h3 { font-family: var(--f-kufi); font-weight: 800; font-size: 1.05rem; }
-.pk-box .brief-text { background: var(--card); margin: 0; }
 .pk-dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .pk-dl > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; }
 .pk-dl dt { font-size: .8rem; color: var(--ink2); }

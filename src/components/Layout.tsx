@@ -44,10 +44,6 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
       <main id="main" tabIndex={-1}>{children}</main>
       <footer>
         <div className="wrap">
-          <div className="foot-word" aria-hidden="true">
-            <Hoist />
-            <b>{t.logo}</b>
-          </div>
           <div className="foot-row">
             <p className="motto">{t.motto}</p>
             <p>{t.foot}</p>
@@ -56,14 +52,6 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
       </footer>
     </>
   );
-}
-
-/** The white hoist of Qatar's flag with its nine serrated points, drawn at the footer's edge. */
-function Hoist() {
-  const pts = ['0,0', '30,0'];
-  for (let i = 0; i < 9; i++) pts.push(`48,${(i * 2 + 1) * 100 / 18}`, `30,${(i + 1) * 100 / 9}`);
-  pts.push('0,100');
-  return <svg className="hoist" viewBox="0 0 48 100" preserveAspectRatio="none"><polygon points={pts.join(' ')} /></svg>;
 }
 
 /** Small "sample data" note required on Owner and Kitchen pages. */
