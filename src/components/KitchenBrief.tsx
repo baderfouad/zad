@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Rich } from './Rich';
-import { DishArt, artForService } from './DishArt';
 import { briefGroups, type VenueView } from '../forecast';
 import { fill, fmtDate } from '../i18n/format';
 import { useApp } from '../state/AppState';
@@ -52,7 +51,6 @@ export function KitchenBrief({ v }: { v: VenueView }) {
       <ul className="meals">
         {groups.map((g) => (
           <li key={g.key} className="meal">
-            <DishArt kind={artForService(g.key)} tone="sand" />
             <div className="meal-head">
               <h3>{t.service[g.key]}</h3>
               <p className="meal-kg num">{n(g.kg)}<small>{t.kg}</small></p>
