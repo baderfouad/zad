@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { csv, loadFixture } from '../../test-utils';
 import { detectFile, parseAdjustments, parseCsv } from '../parse';
-import { byDistance, distanceKm, funnel, latestLeftovers, perfSummary, leftoverTotals, savings, wasteRate, wasteSources, weightedCostPerKg } from '../derive';
+import { funnel, latestLeftovers, perfSummary, leftoverTotals, savings, wasteRate, wasteSources, weightedCostPerKg } from '../derive';
 
 describe('parsing', () => {
   it('loads the sample data without warnings', () => {
@@ -103,24 +103,17 @@ describe('calendar.csv', () => {
   });
 });
 
-describe('Hifz Al Naama locations', () => {
+describe('Hifz Al Naama contact details', () => {
   const d = loadFixture();
-  it('loads locations and venue coordinates', () => {
-    expect(d.hifz.length).toBeGreaterThan(0);
-    expect(d.hifz[0].phone).toMatch(/^\d{8}$/);
-    expect(d.venues[0].lat).not.toBeNull();
+  it('loads the official centre details', () => {
+    expect(d.hifz).toHaveLength(1);
+    expect(d.hifz[0].hotline).toBe('44355555');
+    expect(d.hifz[0].email).toContain('@');
+    expect(d.hifz[0].checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(d.venues[0].addressAr).not.toBe('');
   });
-  it('measures distance correctly', () => {
-    // Doha (West Bay) to Al Wakrah is about 18 km in a straight line
-    expect(distanceKm({ lat: 25.3215, lon: 51.528 }, { lat: 25.1715, lon: 51.6034 })).toBeCloseTo(18.2, 0);
-    expect(distanceKm({ lat: 25, lon: 51 }, { lat: 25, lon: 51 })).toBe(0);
-  });
-  it('sorts nearest first', () => {
-    const r = byDistance({ lat: 25.17, lon: 51.6 }, [{ lat: 25.35, lon: 51.49, id: 'far' }, { lat: 25.2, lon: 51.6, id: 'near' }]);
-    expect(r.map((x) => x.place.id)).toEqual(['near', 'far']);
-  });
-  it('skips a location without coordinates', () => {
-    const x = loadFixture({ hifz_locations: 'location_id,name_en,name_ar,lat,lon,phone\nx,A,ا,,,44355555\n' });
+  it('skips a row without a usable hotline', () => {
+    const x = loadFixture({ hifz_locations: 'location_id,name_en,name_ar,hotline\nx,A,ا,123\n' });
     expect(x.hifz).toEqual([]);
     expect(x.warnings[0]).toMatchObject({ file: 'hifz_locations', row: 2 });
   });

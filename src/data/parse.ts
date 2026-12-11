@@ -12,7 +12,7 @@ export const REQUIRED_COLUMNS: Record<FileName, string[]> = {
   occasions: ['occasion', 'guest_multiplier', 'appetite_multiplier', 'usual_overprep', 'dish_adjustments'],
   leftovers: ['date', 'venue_id', 'dish_id', 'left_kg', 'held_safely'],
   settings: ['setting', 'venue_id', 'value'],
-  hifz_locations: ['location_id', 'name_en', 'name_ar', 'lat', 'lon', 'phone'],
+  hifz_locations: ['location_id', 'name_en', 'name_ar', 'hotline'],
   calendar: ['date_from', 'date_to', 'occasion', 'name_en', 'name_ar'],
 };
 
@@ -123,6 +123,8 @@ export function buildData(raw: Record<FileName, RawTable>, overridden: FileName[
       typicalGuests: num(r.typical_guests, 'typical_guests', { min: 1 }),
       trend: num(r.trend, 'trend', { min: 0.5, max: 1.5 }),
       ...latLon(r),
+      addressEn: optStr(r.address_en),
+      addressAr: optStr(r.address_ar),
     };
   });
   const venueIds = new Set(venues.map((v) => v.id));
@@ -207,21 +209,25 @@ export function buildData(raw: Record<FileName, RawTable>, overridden: FileName[
     value: optStr(r.value),
   }));
 
+  const digitsOnly = (v: unknown) => optStr(v).replace(/[^\d]/g, '');
   const hifz = raw.hifz_locations ? eachRow('hifz_locations', raw.hifz_locations, warnings, (r) => {
-    const ll = latLon(r);
-    if (ll.lat === null || ll.lon === null) throw new RowError('"lat" and "lon" are needed to show it on the map');
-    const phone = str(r.phone, 'phone').replace(/[^\d+]/g, '');
-    if (phone.replace('+', '').length < 8) throw new RowError(`phone "${optStr(r.phone)}" looks too short`);
+    const hotline = digitsOnly(r.hotline);
+    if (hotline.length < 8) throw new RowError(`hotline "${optStr(r.hotline)}" looks too short`);
+    const checked = optStr(r.checked);
     return {
       id: str(r.location_id, 'location_id'),
       nameEn: str(r.name_en, 'name_en'),
       nameAr: str(r.name_ar, 'name_ar'),
-      areaEn: optStr(r.area_en),
-      areaAr: optStr(r.area_ar),
-      lat: ll.lat, lon: ll.lon, phone,
-      kind: optStr(r.kind).toLowerCase() === 'office' ? 'office' as const : 'pickup' as const,
+      addressEn: optStr(r.address_en),
+      addressAr: optStr(r.address_ar),
+      zone: optStr(r.zone), street: optStr(r.street), building: optStr(r.building),
+      hotline,
+      phone: digitsOnly(r.phone),
+      email: optStr(r.email),
+      xHandle: optStr(r.x_handle).replace(/^@/, ''),
       mapsQuery: optStr(r.maps_query) || str(r.name_en, 'name_en'),
       source: optStr(r.source),
+      checked: checked ? isoDate(checked, 'checked') : '',
     };
   }) : [];
 

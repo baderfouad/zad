@@ -13,6 +13,9 @@ export interface Venue {
   /** optional: where the venue is, for "nearest Hifz Al Naama location" */
   lat: number | null;
   lon: number | null;
+  /** optional street address used in the Hifz Al Naama pickup message */
+  addressEn: string;
+  addressAr: string;
   trend: number;
 }
 
@@ -69,19 +72,23 @@ export interface Setting {
   value: string;
 }
 
+/** Hifz Al Naama's official contact details (hifz_locations.csv). The centre sends a vehicle to the venue. */
 export interface HifzLocation {
   id: string;
   nameEn: string;
   nameAr: string;
-  areaEn: string;
-  areaAr: string;
-  lat: number;
-  lon: number;
-  phone: string;      // digits only, local Qatar number
-  /** pickup = arranges food collection; office = admin office (listed, never chosen as nearest) */
-  kind: 'pickup' | 'office';
-  mapsQuery: string;  // what to search for in Google Maps (finds the real place, not our approximate pin)
+  addressEn: string;
+  addressAr: string;
+  zone: string;      // Qatar National Address
+  street: string;
+  building: string;
+  hotline: string;   // digits only
+  phone: string;     // office line, digits only ('' if none)
+  email: string;
+  xHandle: string;
+  mapsQuery: string; // what to search for in Google Maps
   source: string;
+  checked: string;   // YYYY-MM-DD the details were last checked, '' if unknown
 }
 
 /** A day or range in Qatar's calendar that changes how many guests come. */

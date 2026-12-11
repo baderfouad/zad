@@ -263,37 +263,6 @@ details[open] > summary::after { transform: rotate(-135deg); }
 .cal .btn[aria-pressed="true"] { border-color: var(--saffron); }
 @media (max-width: 620px) { .cal li { grid-template-columns: minmax(0, 1fr); } .cal .btn { justify-self: start; } }
 
-/* nearest Hifz Al Naama */
-.near { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px 24px; align-items: start; }
-.near.compact { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
-@media (max-width: 700px) { .near, .near.compact { grid-template-columns: minmax(0, 1fr); } }
-.near-map svg { width: 100%; max-width: 400px; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); }
-.near-map .sea, .near-map .ov-bg { fill: color-mix(in srgb, var(--indigo) 18%, var(--wool)); }
-.near-map .ov-bg { stroke: var(--line); }
-.near-map .land { fill: var(--card); stroke: var(--ink2); stroke-width: .8; }
-.near-map .route { stroke: var(--ink2); stroke-width: 1; stroke-dasharray: 3 4; opacity: .55; }
-.near-map .route.best { stroke: var(--palm); stroke-width: 2; opacity: 1; }
-.near-map .pin-venue { fill: var(--saffron); stroke: var(--ink); stroke-width: 1.2; }
-.near-map .pin-me { fill: var(--indigo); stroke: var(--card); stroke-width: 2.5; }
-.near-map .pin-hifz { fill: var(--card); stroke: var(--palm); stroke-width: 2; }
-.near-map .pin-hifz.best { fill: var(--palm); stroke: var(--card); }
-.near-map .pin-ring { fill: none; stroke: var(--palm); stroke-width: 1.5; opacity: .45; }
-.near-map .pin-num { font: 800 11px var(--f-body); fill: var(--ink); }
-.near-map .pin-hifz.best + .pin-num { fill: var(--on-palm); }
-.near-map .pin-label { font: 700 11px var(--f-body); fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
-.near-map .pin-label.small { font-size: 9px; }
-.near-map .ov-box { fill: none; stroke: var(--madder); stroke-width: 1.2; }
-.near-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.near-info .near-k { font-size: .85rem; font-weight: 700; color: var(--palm); }
-.near-info h4 { margin-top: 10px; }
-.near-area { color: var(--ink2); font-size: .95rem; }
-.near-phone { font-family: var(--f-kufi); font-size: 1.9rem; font-weight: 700; line-height: 1.15; align-self: flex-start; user-select: all; }
-.near-actions { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
-.near-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: .9rem; }
-.near-list li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; }
-.near-list small { color: var(--ink2); }
-.pin-dot { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--palm); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: .78rem; }
-.near-list li:first-child .pin-dot { background: var(--palm); color: var(--on-palm); }
 
 /* ---------- Kitchen ---------- */
 .k-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -564,7 +533,6 @@ h1 { font-family: var(--f-kufi); font-weight: 900; letter-spacing: -.015em; line
 .ml .m.win { box-shadow: inset 0 0 0 2px var(--palm); }
 .fld input, .fld select { border: 0; background: var(--card); padding-inline: 16px; box-shadow: 0 2px 8px var(--shadow); }
 .k-head .for { color: var(--maroon); }
-.near-map svg { border-radius: 22px; border: 0; }
 .tbl-wrap { border: 0; }
 .warns { background: var(--card); border: 0; }
 .data-page .up-row label.btn { background: var(--band); color: var(--on-band); }
@@ -644,3 +612,25 @@ table.log.prep th.num, table.log.prep td.num { text-align: end; }
 .pf-stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 @media (max-width: 980px) { .pf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .pf-stats .pf-card { padding: 14px; } .pf-stats .pf-head h2 { font-size: .82rem; } .pf-stats .pf-ic { width: 28px; height: 28px; } .pf-stats .pf-big { font-size: 1.6rem; } }
+
+/* ---------- Hifz Al Naama pickup request ---------- */
+.o-hifz:focus { outline: none; }
+.pk { display: flex; flex-direction: column; gap: 12px; }
+.pk-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.pk-stats > div { background: var(--field); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; }
+.pk-stats b { font-family: var(--f-kufi); font-weight: 900; font-size: 1.7rem; line-height: 1.1; color: var(--palm); white-space: nowrap; }
+.pk-stats span { font-size: .8rem; color: var(--ink2); }
+@media (max-width: 560px) { .pk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pk-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pk-call { font-size: 1.05rem; }
+.pk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; align-items: start; }
+.pk-box { background: var(--field); border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pk-box h3 { font-family: var(--f-kufi); font-weight: 800; font-size: 1.05rem; }
+.pk-box .brief-text { background: var(--card); margin: 0; }
+.pk-dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.pk-dl > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; }
+.pk-dl dt { font-size: .8rem; color: var(--ink2); }
+.pk-dl dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.pk-dl dd small { font-weight: 400; color: var(--ink2); }
+.pk-dl .sel { user-select: all; }
+.pk-check { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 6px; font-size: .92rem; }

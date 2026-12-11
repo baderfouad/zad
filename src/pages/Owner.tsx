@@ -1,5 +1,4 @@
 import { DemoFlag } from '../components/Layout';
-import { DonateButton } from '../components/Donate';
 import { Plate } from '../components/Plate';
 import { DishArt, artForService } from '../components/DishArt';
 import { Hand } from '../components/Hand';
@@ -8,7 +7,7 @@ import { Rich } from '../components/Rich';
 import { Week } from '../components/Week';
 import { Upcoming } from '../components/Upcoming';
 import { KitchenBrief } from '../components/KitchenBrief';
-import { HifzNearest } from '../components/HifzNearest';
+import { HifzPickup } from '../components/HifzPickup';
 import { leftoverTotals } from '../data/derive';
 import { fill, fmtDate, weekdayName } from '../i18n/format';
 import { useApp } from '../state/AppState';
@@ -76,13 +75,13 @@ export function Owner() {
           <h2 id="left-h">{t.oLeftH}</h2>
           <p>{left.safe > 0 ? <Rich s={t.oLeftP} v={{ kg: n(left.safe, 1), m: n(left.meals) }} /> : t.oLeftNone}</p>
           {left.safe > 0 && <Hand text={t.handSend} />}
-          <DonateButton />
+          <a className="btn palm" href="#pickup" onClick={(e) => { e.preventDefault(); const el = document.getElementById('pickup'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus({ preventScroll: true }); }}>{t.pkGo}</a>
         </section>
 
-        <section className="o-block o-hifz pop" style={{ animationDelay: '.12s' }} aria-labelledby="near-h">
-          <h2 id="near-h">{t.nearH}</h2>
-          <p className="hint">{t.nearS}</p>
-          <HifzNearest />
+        <section className="o-block o-hifz pop" style={{ animationDelay: '.12s' }} id="pickup" tabIndex={-1} aria-labelledby="pk-h">
+          <h2 id="pk-h">{t.pkH}</h2>
+          <p className="hint">{t.pkS}</p>
+          <HifzPickup />
         </section>
 
         <section className="o-block more" aria-labelledby="more-h">
