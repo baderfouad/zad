@@ -1,44 +1,56 @@
 ---
 name: zad-brand
-description: Zad's visual identity (colors, fonts, Qatar maroon band with the flag's serrated edge, tiles, charts, RTL rules). Use whenever building or changing any page, component or chart in the Zad app.
+description: Zad's visual identity (Qatar maroon bento tiles, colors, fonts, pills, stickers, charts, RTL rules). Use whenever building or changing any page, component or chart in the Zad app.
 ---
 
 # Zad brand
 
-The look is **Qatar maroon**: a white page, the maroon of Qatar's flag for the brand, and the flag's serrated edge as the one decorative signature. Formal, national and calm. Professional and minimal, never a generic SaaS template.
+The look is **Qatar maroon bento**: big, very round tiles in maroon, white and sand gold on a warm light grey page, a heavy Arabic display font, floating pill navigation, and a few playful touches. Inspired by a bakery site the owner chose; keep it lively but never childish, and never a generic SaaS template.
 
 ## Color tokens (define on `:root`; dark values under `prefers-color-scheme: dark` and `[data-theme="dark"]`)
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--wool` | #FFFFFF | #141012 | page background |
-| `--card` | #FAF6F7 | #1E181A | blocks and tiles |
+| `--wool` | #ECEAE6 | #141012 | page background |
+| `--card` | #FFFFFF | #211A1C | white tiles, pills |
+| `--field` | #F4F1EE | #2B2225 | inner cards and inputs on white tiles |
 | `--ink` | #1D1416 | #F3ECEE | text |
-| `--ink2` | #6E5F62 | #B8A9AD | secondary text, axis labels |
-| `--line` | #EADFE2 | #3A2E32 | borders, "usual amount" bars |
-| `--maroon` | #8A1538 | #E07898 | brand: big answer number, ticket total, selected tab, primary door |
-| `--band` | #8A1538 | #5E0E27 | header and footer band |
-| `--madder` | #B3261E | #F07A6E | waste, "before Zad", warnings |
+| `--ink2` | #6E5F62 | #B8A9AD | secondary text |
+| `--line` | #E4DED9 | #3A2E32 | thin rules, "usual" bars |
+| `--band` | #8A1538 | #7A1332 | maroon tiles, active pill, primary buttons |
+| `--maroon` | #8A1538 | #E58BA6 | maroon as text (big answer number) |
+| `--sand` | #E6C27A | #D3AE62 | sand gold tiles, stickers, dish blobs |
+| `--madder` | #B3261E | #F07A6E | waste, "before Zad" |
+| `--palm` | #2F6F3E | #8FCB9B | saved, "with Zad", send and donate buttons |
 | `--saffron` | #C98516 | #EDAA45 | tomorrow in charts |
-| `--palm` | #2F6F3E | #8FCB9B | savings, "with Zad", donate and send buttons |
-| `--indigo` | #34406A | #9AA8DA | calendar events, third chart series |
+| `--indigo` | #34406A | #9AA8DA | calendar events |
 
-Maroon is the brand and is not a data colour. Data colours carry meaning: red is waste or before, green is saved or with Zad, saffron is tomorrow, indigo is a calendar event. Keep these the same everywhere.
+Tile colours (maroon, white, sand) are brand. Data colours carry meaning only: red waste, green saved, saffron tomorrow, indigo calendar.
 
 ## Type
-- One family: **IBM Plex Sans Arabic** (400/500/700) from Google Fonts with `display=swap` and a system-ui fallback, for both Arabic and English.
-- Page titles 700 with slight negative tracking; section headings 700 at about 18px; tile headings 700 at 15px.
-- Big-number tiles: 34–44px bold. Labels: 14–15px bold. Captions: 12–13px in `--ink2`.
+- Display: **Cairo** 900 for page titles, tile headings and big numbers.
+- Text: **IBM Plex Sans Arabic** 400/500/700 for paragraphs, labels and buttons.
+- Handwritten notes: **Aref Ruqaa** 700, only for the short `Hand` notes and the footer motto.
+- Load all three from Google Fonts with `display=swap` and a system fallback.
+
+## Shapes
+- Bento tiles: radius `--r-big` (22–34px), no borders, generous padding. Kitchen tiles 20px.
+- Buttons, chips, tabs and fields are pills (radius 999px). Buttons squish slightly when pressed.
+- Pictures are flat dish drawings (`DishArt`) inside blob shapes. No photos (the app must work offline).
 
 ## Signature elements
-- **Serrated edge**: the header is a maroon band whose bottom edge is a row of small points, like the serration on Qatar's flag; the footer band has the same points facing up. Built with CSS masks (`.serr.down`, `.serr.up`). Use it only in those two places.
-- **Prep ticket**: the About hero shows tomorrow's prep as a kitchen order slip with perforated edges, dotted leaders between dish and kg, a maroon total, and a green "62 kg less than usual" label. Straight, with a soft shadow.
-- **Plates**: in the Owner view, daily waste can be shown as a plate whose red slice is the waste share.
+- **Floating pill header**: logo pill (maroon square mark), menu pill with the current page as a solid maroon pill, and a controls pill.
+- **Giant wordmark footer**: a maroon tile with a huge sand-gold "زاد" and the white serrated hoist of Qatar's flag at its start edge.
+- **Big stats in brackets**: e.g. `( ٩٪ )` for waste with Zad, `( ٩٧٪ )` for accuracy.
+- **Sticker badges**: tilted sand (or maroon) ovals such as "٦٢ كغ أقل من المعتاد".
+- **Handwritten notes** with a dashed curved arrow, e.g. "ابدأ من هنا", "اضغط للإرسال". At most one per screen.
+- **Motion**: CSS only. Tiles pop in once, the answer kg counts up; all of it off under `prefers-reduced-motion`.
 
 ## Layout
-- Owner: one centered column, max 760px. Blocks have a 16px radius and a 1px `--line` border. Only four blocks are visible (answer, kitchen brief, savings, leftovers); everything else folds under "More details".
-- Kitchen: three tabs (Plan, Insights, Forecast), each a 4-column tile grid with a 12px gap. Tiles are flat with a 6px radius and a 1px `--line` border, in the style of Power BI. Use 2 columns under 980px and 1 under 560px.
-- Side gutter: at least 16px, using `max(16px, env(safe-area-inset-*))`.
+- About and Owner are bento grids (About: 4 columns, Owner: 2 columns with answer, savings, leftovers, kitchen brief and "More details"). One column under 560–860px.
+- Kitchen: three pill tabs (Plan, Insights, Forecast), each a 4-column tile grid; 2 columns under 980px, 1 under 560px.
+- Owner screens: big type, one idea per tile, touch targets of at least 48px.
+- Side gutter at least 16px, using `max(16px, env(safe-area-inset-*))`.
 
 ## RTL
 - Use logical CSS properties (`margin-inline-start`, `inset-inline-*`).
@@ -46,4 +58,4 @@ Maroon is the brand and is not a data colour. Data colours carry meaning: red is
 - Format dates with `ar-QA-u-ca-gregory-nu-arab` so they never switch to the Hijri calendar by accident.
 
 ## Do not
-Emoji icons, gradients as decoration, the old Sadu band or Reem Kufi font, an all-caps eyebrow above every heading, identical shadowed cards, or `→` added to buttons.
+Emoji icons, gradients as decoration, photos loaded from the internet, the old Sadu band or Reem Kufi font, an all-caps eyebrow above every heading, identical shadowed cards, or `→` added to buttons.

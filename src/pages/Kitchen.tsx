@@ -258,10 +258,10 @@ function AccuracyTile({ v }: { v: VenueView }) {
   const { t, pct } = useApp();
   const days = v.accuracy.days;
   return (
-    <section className="tl span2" aria-labelledby="acc-h">
+    <section className="tl span2 bracketed" aria-labelledby="acc-h">
       <h2 id="acc-h">{t.accH}</h2>
       <p className="sub">{t.accS}</p>
-      <p className="big2 good num">{pct(v.accuracy.accuracy)}</p>
+      <p className="big2 good num"><span className="p">(</span>{pct(v.accuracy.accuracy)}<span className="p">)</span></p>
       {days.length > 1 && (
         <>
           <div className="legend">
