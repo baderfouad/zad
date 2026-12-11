@@ -66,7 +66,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [lang]);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#1E1611' : '#ECE3D1');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#5E0E27' : '#8A1538');
   }, [theme]);
   useEffect(() => session.set('zad-scenarios-3', scenarios), [scenarios]);
   useEffect(() => session.set('zad-logs', logs), [logs]);

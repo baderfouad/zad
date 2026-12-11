@@ -40,11 +40,11 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
             </button>
           </div>
         </div>
-        <div className="sadu" aria-hidden="true" />
+        <div className="serr down" aria-hidden="true" />
       </header>
       <main id="main" tabIndex={-1}>{children}</main>
       <footer>
-        <div className="sadu" aria-hidden="true" />
+        <div className="serr up" aria-hidden="true" />
         <div className="wrap foot">
           <p className="motto">{t.motto}</p>
           <p>{t.foot}</p>

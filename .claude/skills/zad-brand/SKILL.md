@@ -1,38 +1,38 @@
 ---
 name: zad-brand
-description: Zad's visual identity (colors, fonts, Sadu weave band, tiles, charts, RTL rules). Use whenever building or changing any page, component or chart in the Zad app.
+description: Zad's visual identity (colors, fonts, Qatar maroon band with the flag's serrated edge, tiles, charts, RTL rules). Use whenever building or changing any page, component or chart in the Zad app.
 ---
 
 # Zad brand
 
-The look is **a Qatari kitchen notebook**: undyed wool, date-brown ink, saffron, madder red and date-palm green, with an Al Sadu weave band as the one decorative signature. It should feel warm and crafted, never like a generic SaaS template.
+The look is **Qatar maroon**: a white page, the maroon of Qatar's flag for the brand, and the flag's serrated edge as the one decorative signature. Formal, national and calm. Professional and minimal, never a generic SaaS template.
 
 ## Color tokens (define on `:root`; dark values under `prefers-color-scheme: dark` and `[data-theme="dark"]`)
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--wool` | #ECE3D1 | #1E1611 | page background |
-| `--card` | #F7F1E5 | #291F18 | tiles and panels |
-| `--ink` | #2E1E15 | #F1E6D3 | text |
-| `--ink2` | #6A5545 | #BBA78E | secondary text, axis labels |
-| `--line` | #D6C7AD | #46362A | borders, "usual amount" bars |
-| `--madder` | #9C2B22 | #D95F50 | waste, "before Zad", warnings |
-| `--saffron` | #D48A1F | #EDAA45 | tomorrow, highlights, focus ring |
-| `--palm` | #4B6A37 | #93B774 | savings, "with Zad", Zad forecast, donate |
-| `--indigo` | #34406A | #9AA8DA | third chart series only |
+| `--wool` | #FFFFFF | #141012 | page background |
+| `--card` | #FAF6F7 | #1E181A | blocks and tiles |
+| `--ink` | #1D1416 | #F3ECEE | text |
+| `--ink2` | #6E5F62 | #B8A9AD | secondary text, axis labels |
+| `--line` | #EADFE2 | #3A2E32 | borders, "usual amount" bars |
+| `--maroon` | #8A1538 | #E07898 | brand: big answer number, ticket total, selected tab, primary door |
+| `--band` | #8A1538 | #5E0E27 | header and footer band |
+| `--madder` | #B3261E | #F07A6E | waste, "before Zad", warnings |
+| `--saffron` | #C98516 | #EDAA45 | tomorrow in charts |
+| `--palm` | #2F6F3E | #8FCB9B | savings, "with Zad", donate and send buttons |
+| `--indigo` | #34406A | #9AA8DA | calendar events, third chart series |
 
-Color carries meaning and is used for nothing else: red is waste or before, green is saved or with Zad, saffron is tomorrow or now, indigo is a calendar event. Neutral numbers stay in `--ink`. Borders are 1px; keep generous white space.
+Maroon is the brand and is not a data colour. Data colours carry meaning: red is waste or before, green is saved or with Zad, saffron is tomorrow, indigo is a calendar event. Keep these the same everywhere.
 
 ## Type
-- Display: **Reem Kufi** (600–700). Use it for headings and big numbers.
-- Body and UI: **Almarai** (400/700/800).
-- Load both from Google Fonts with `display=swap`, with a system-ui fallback.
-- Reem Kufi is for page titles and big numbers only. Section headings are Almarai 800 at about 18px; tile headings Almarai 700 at 15px.
-- Big-number tiles: 34–44px Reem Kufi. Labels: 14–15px Almarai bold. Captions: 12–13px in `--ink2`.
+- One family: **IBM Plex Sans Arabic** (400/500/700) from Google Fonts with `display=swap` and a system-ui fallback, for both Arabic and English.
+- Page titles 700 with slight negative tracking; section headings 700 at about 18px; tile headings 700 at 15px.
+- Big-number tiles: 34–44px bold. Labels: 14–15px bold. Captions: 12–13px in `--ink2`.
 
 ## Signature elements
-- **Sadu band**: a thin 10px strip under the header and above the footer. It's built with CSS gradients: madder diamonds on an ink band between thin saffron lines. Use it only in those two places.
-- **Prep ticket**: the About hero shows tomorrow's prep as a kitchen order slip, with perforated top and bottom edges, dotted leaders between dish and kg, a total, and a green "62 kg less than usual" label. Keep it straight (no tilt) with a soft shadow.
+- **Serrated edge**: the header is a maroon band whose bottom edge is a row of small points, like the serration on Qatar's flag; the footer band has the same points facing up. Built with CSS masks (`.serr.down`, `.serr.up`). Use it only in those two places.
+- **Prep ticket**: the About hero shows tomorrow's prep as a kitchen order slip with perforated edges, dotted leaders between dish and kg, a maroon total, and a green "62 kg less than usual" label. Straight, with a soft shadow.
 - **Plates**: in the Owner view, daily waste can be shown as a plate whose red slice is the waste share.
 
 ## Layout
@@ -46,4 +46,4 @@ Color carries meaning and is used for nothing else: red is waste or before, gree
 - Format dates with `ar-QA-u-ca-gregory-nu-arab` so they never switch to the Hijri calendar by accident.
 
 ## Do not
-Emoji icons, gradients as decoration, an all-caps eyebrow above every heading, identical shadowed cards, or `→` added to buttons.
+Emoji icons, gradients as decoration, the old Sadu band or Reem Kufi font, an all-caps eyebrow above every heading, identical shadowed cards, or `→` added to buttons.

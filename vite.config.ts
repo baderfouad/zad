@@ -18,8 +18,8 @@ export default defineConfig({
         description: 'Predicts tomorrow\'s food needs for hotel buffets and restaurants in Qatar.',
         lang: 'ar',
         dir: 'rtl',
-        theme_color: '#2E1E15',
-        background_color: '#ECE3D1',
+        theme_color: '#8A1538',
+        background_color: '#FFFFFF',
         display: 'standalone',
         start_url: '.',
         icons: [
