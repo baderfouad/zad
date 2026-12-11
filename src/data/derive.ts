@@ -109,3 +109,59 @@ export function distanceKm(a: { lat: number; lon: number }, b: { lat: number; lo
 export function byDistance<T extends { lat: number; lon: number }>(from: { lat: number; lon: number }, places: T[]) {
   return places.map((p) => ({ place: p, km: distanceKm(from, p) })).sort((a, b) => a.km - b.km);
 }
+
+export interface PeriodStats { days: number; wasteKg: number; preparedKg: number; rate: number; guests: number; perGuestKg: number; wasteQar: number }
+export interface Perf {
+  before: PeriodStats;
+  with: PeriodStats;
+  change: { wasteKg: number; preparedKg: number; rate: number; perGuestKg: number; wasteQar: number }; // relative change, -0.69 = 69% less
+  costPerKg: number;
+  savedKg: number;
+  savedQar: number;
+  daily: { date: string; before: boolean; wasteKg: number; preparedKg: number; wasteQar: number; errPct: number | null }[];
+  accuracy: number;          // 1 − MAPE of logged forecasts
+  within5: number;           // forecast days within ±5% of actual
+  forecastDays: number;
+  donatedKg: number;
+  thrownKg: number;
+  donatedMeals: number;
+}
+
+function stats(days: DayRecord[], costPerKg: number): PeriodStats {
+  const n = days.length || 1;
+  const w = sum(days.map((d) => d.wastedKg)), p = sum(days.map((d) => d.preparedKg)), g = sum(days.map((d) => d.guestsActual));
+  return { days: days.length, wasteKg: w / n, preparedKg: p / n, rate: p ? w / p : 0, guests: g / n, perGuestKg: g ? p / g : 0, wasteQar: (w / n) * costPerKg };
+}
+const rel = (a: number, b: number) => (a ? (b - a) / a : 0);
+
+/** Everything the before/after dashboard shows, computed from history.csv. `donatedShare` is 0–1. */
+export function perfSummary(history: DayRecord[], dishes: Dish[], donatedShare: number): Perf {
+  const cost = weightedCostPerKg(dishes);
+  const before = stats(history.filter((h) => h.period === 'Before Zad'), cost);
+  const withZ = history.filter((h) => h.period === 'With Zad');
+  const after = stats(withZ, cost);
+  const s = savings(history, dishes);
+  const fc = withZ.filter((h) => h.guestsForecast !== null && h.guestsActual > 0);
+  const errs = fc.map((h) => Math.abs(h.guestsForecast! - h.guestsActual) / h.guestsActual);
+  const wasted = sum(withZ.map((h) => h.wastedKg));
+  return {
+    before, with: after,
+    change: {
+      wasteKg: rel(before.wasteKg, after.wasteKg), preparedKg: rel(before.preparedKg, after.preparedKg),
+      rate: rel(before.rate, after.rate), perGuestKg: rel(before.perGuestKg, after.perGuestKg), wasteQar: rel(before.wasteQar, after.wasteQar),
+    },
+    costPerKg: cost,
+    savedKg: s.savedKg,
+    savedQar: s.savedQar,
+    daily: history.slice(-28).map((h) => ({
+      date: h.date, before: h.period === 'Before Zad', wasteKg: h.wastedKg, preparedKg: h.preparedKg, wasteQar: h.wastedKg * cost,
+      errPct: h.guestsForecast !== null && h.guestsActual > 0 ? (h.guestsForecast - h.guestsActual) / h.guestsActual : null,
+    })),
+    accuracy: errs.length ? 1 - mean(errs) : 0,
+    within5: errs.filter((e) => e <= 0.05).length,
+    forecastDays: errs.length,
+    donatedKg: wasted * donatedShare,
+    thrownKg: wasted * (1 - donatedShare),
+    donatedMeals: (wasted * donatedShare) / MEAL_KG,
+  };
+}

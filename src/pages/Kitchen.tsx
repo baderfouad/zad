@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
-import { Donut, LineChart, WasteChart } from '../components/charts';
+import { Donut, LineChart } from '../components/charts';
 import { DonateButton } from '../components/Donate';
 import { DemoFlag } from '../components/Layout';
 import { Week } from '../components/Week';
+import { PerfDashboard } from '../components/PerfDashboard';
 import { Upcoming } from '../components/Upcoming';
 import { HifzNearest } from '../components/HifzNearest';
 import { leftoverTotals } from '../data/derive';
@@ -90,11 +91,7 @@ export function Kitchen() {
         )}
         {tab === 'performance' && (
           <>
-            <WasteKpi v={v} />
-            <SavedKpi v={v} />
-            <FoodKpi v={v} />
-            <PrepDayKpi v={v} />
-            <WasteTile v={v} />
+            <PerfDashboard v={v} />
             <FunnelTile v={v} />
             <SourcesTile v={v} />
           </>
@@ -137,23 +134,6 @@ function SaveKpi({ v }: { v: VenueView }) {
   const { t, n } = useApp();
   return <Kpi id="k5" label={t.kpiSave} sub={fill(t.kpiSaveS, { kg: n(v.saveKg) })} value={n(v.saveQar)} unit={t.qar} tone="good" />;
 }
-function WasteKpi({ v }: { v: VenueView }) {
-  const { t, pct } = useApp();
-  return <Kpi id="k3" label={t.kpiWaste} sub={fill(t.kpiWasteS, { p: pct(v.savings.rateBefore) })} value={pct(v.rate7)} tone="good" />;
-}
-function SavedKpi({ v }: { v: VenueView }) {
-  const { t, n } = useApp();
-  return <Kpi id="k4" label={t.kpiSaved} sub={fill(t.kpiSavedS, { n: n(v.savings.daysWithZad) })} value={n(v.savings.savedQar)} unit={t.qar} tone="good" />;
-}
-function FoodKpi({ v }: { v: VenueView }) {
-  const { t, n } = useApp();
-  return <Kpi id="k6" label={t.kpiFood} sub={fill(t.kpiFoodS, { n: n(v.savings.savedMeals) })} value={n(v.savings.savedKg)} unit={t.kg} tone="good" />;
-}
-function PrepDayKpi({ v }: { v: VenueView }) {
-  const { t, n } = useApp();
-  return <Kpi id="k7" label={t.kpiPrepDay} sub={fill(t.kpiPrepDayS, { a: n(v.savings.avgPreparedBeforeKg) })} value={n(v.savings.avgPreparedWithKg)} unit={t.kg} />;
-}
-
 /** Tomorrow's prep, one tile per station so each cook sees their own list. */
 function StationTiles({ v }: { v: VenueView }) {
   const { t, n, lang } = useApp();
@@ -208,7 +188,7 @@ function FunnelTile({ v }: { v: VenueView }) {
     </div>
   );
   return (
-    <section className="tl" aria-labelledby="fun-h">
+    <section className="tl span2" aria-labelledby="fun-h">
       <h2 id="fun-h">{t.funnelH}</h2>
       <p className="sub">{t.last14}</p>
       <div className="fun">
@@ -230,7 +210,7 @@ function SourcesTile({ v }: { v: VenueView }) {
   const name = (k: string) => (k === 'overproduction' ? t.src[`overproduction_${v.venue.kind}`] : t.src[k]);
   const total = v.sources.reduce((a, s) => a + s.kg, 0);
   return (
-    <section className="tl" aria-labelledby="src-h">
+    <section className="tl span2" aria-labelledby="src-h">
       <h2 id="src-h">{t.sourcesH}</h2>
       <p className="sub">{t.last14} · {n(total)} {t.kg}</p>
       <div className="donut">
@@ -242,25 +222,6 @@ function SourcesTile({ v }: { v: VenueView }) {
         </ul>
       </div>
       <p className="foot">{t.srcNote}</p>
-    </section>
-  );
-}
-
-function WasteTile({ v }: { v: VenueView }) {
-  const { t, n } = useApp();
-  return (
-    <section className="tl span2" aria-labelledby="waste-h">
-      <h2 id="waste-h">{t.wasteH}</h2>
-      <p className="sub">{t.wasteS}</p>
-      <div className="legend">
-        <span><i style={{ background: 'var(--madder)' }} />{t.before} · {n(v.savings.avgWasteBeforeKg)} {t.kg}</span>
-        <span><i style={{ background: 'var(--palm)' }} />{t.after} · {n(v.savings.avgWasteWithKg)} {t.kg}</span>
-      </div>
-      <WasteChart
-        days={v.last28.map((d) => ({ date: d.date, value: d.wastedKg, before: d.period === 'Before Zad' }))}
-        label={fill(t.wasteChartLabel, { a: n(v.savings.avgWasteBeforeKg), b: n(v.savings.avgWasteWithKg) })}
-        zadLabel={t.zadOn}
-      />
     </section>
   );
 }

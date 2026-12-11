@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { csv, loadFixture } from '../../test-utils';
 import { detectFile, parseAdjustments, parseCsv } from '../parse';
-import { byDistance, distanceKm, funnel, latestLeftovers, leftoverTotals, savings, wasteRate, wasteSources, weightedCostPerKg } from '../derive';
+import { byDistance, distanceKm, funnel, latestLeftovers, perfSummary, leftoverTotals, savings, wasteRate, wasteSources, weightedCostPerKg } from '../derive';
 
 describe('parsing', () => {
   it('loads the sample data without warnings', () => {
@@ -123,5 +123,27 @@ describe('Hifz Al Naama locations', () => {
     const x = loadFixture({ hifz_locations: 'location_id,name_en,name_ar,lat,lon,phone\nx,A,ا,,,44355555\n' });
     expect(x.hifz).toEqual([]);
     expect(x.warnings[0]).toMatchObject({ file: 'hifz_locations', row: 2 });
+  });
+});
+
+describe('before/after dashboard', () => {
+  const d = loadFixture();
+  const hist = d.history.filter((h) => h.venueId === 'hotel');
+  const dishes = d.dishes.filter((x) => x.venueId === 'hotel');
+  const p = perfSummary(hist, dishes, 0.38);
+  it('compares the two periods from the history', () => {
+    const before = hist.filter((h) => h.period === 'Before Zad');
+    expect(p.before.days).toBe(14);
+    expect(p.before.wasteKg).toBeCloseTo(before.reduce((a, h) => a + h.wastedKg, 0) / 14);
+    expect(p.with.wasteKg).toBeLessThan(p.before.wasteKg);
+    expect(p.change.wasteKg).toBeCloseTo((p.with.wasteKg - p.before.wasteKg) / p.before.wasteKg);
+    expect(p.before.wasteQar).toBeCloseTo(p.before.wasteKg * p.costPerKg);
+  });
+  it('scores the logged forecasts and splits leftovers', () => {
+    expect(p.forecastDays).toBe(14);
+    expect(p.within5).toBeGreaterThan(0);
+    expect(p.within5).toBeLessThanOrEqual(14);
+    expect(p.donatedKg + p.thrownKg).toBeCloseTo(hist.filter((h) => h.period === 'With Zad').reduce((a, h) => a + h.wastedKg, 0));
+    expect(p.daily).toHaveLength(28);
   });
 });
