@@ -8,7 +8,8 @@ import { Logo, Moon, Sun } from './Icons';
 
 export function Layout({ route, children }: { route: Route; children: ReactNode }) {
   const { t, lang, setLang, theme, toggleTheme, data, venueId, setVenueId } = useApp();
-  const routes: Route[] = ['about', 'owner', 'kitchen', 'data'];
+  const menu: Route[] = ['about', 'owner', 'kitchen'];
+  const routes: Route[] = ['about', 'owner', 'kitchen', 'data']; // footer links include Data
   // Zad's own contact details come from settings.csv; blank ones are hidden (never made up).
   const get = (k: string) => (data ? (setting(data, k, 'all') ?? '').trim() : '');
   const phone = get('contact_phone').replace(/[^\d+]/g, ''), email = get('contact_email');
@@ -29,7 +30,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
             <span>{t.logo}</span>
           </a>
           <nav className="views pillbox" aria-label={t.navLabel}>
-            {routes.map((r) => (
+            {menu.map((r) => (
               <a key={r} href={href(r)} aria-current={route === r ? 'page' : undefined}>{t.nav[r]}</a>
             ))}
           </nav>

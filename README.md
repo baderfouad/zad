@@ -6,10 +6,10 @@ A student research prototype. **All businesses and numbers are sample data.**
 
 | Page | Route | For |
 |---|---|---|
-| About | `#about` | Judges: the story in under a minute, with a live "tomorrow's prep ticket" |
+| About | `#about` | Judges: one screen with the headline, tomorrow's biggest dish, waste with Zad, tomorrow's prep and Hifz Al Naama |
 | Owner | `#owner` | The owner, on a phone, in Arabic: "Tomorrow, cook about X kg", what to tell the kitchen, savings and the donate button; the rest folds under "More details" |
-| Kitchen | `#kitchen` | Head chef and judges, two tabs: Performance (a before and with Zad dashboard: waste, food cooked, money, forecast accuracy, donations) and How Zad predicts ("Why this number?", model accuracy, Qatar's calendar) |
-| Data | `#data` | Every CSV as a table, data warnings, and a session-only CSV upload |
+| Kitchen | `#kitchen` | One dashboard page: before and with Zad (waste chart, waste rate, kg wasted and cooked per day, food per guest, cost of waste, forecast accuracy), then "How Zad predicts" ("Why this number?" and simple vs learned model) |
+| Data | `#data` (linked from the footer) | Every CSV as a table, data warnings, and a session-only CSV upload |
 
 Arabic (RTL) is the default; English is one tap away. Venue, language and theme are remembered. It works offline after the first visit.
 

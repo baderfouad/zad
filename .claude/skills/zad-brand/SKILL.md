@@ -39,7 +39,7 @@ Tile colours (maroon, white, sand) are brand. Data colours carry meaning only: r
 - Pictures are flat dish drawings (`DishArt`) inside blob shapes. No photos (the app must work offline).
 
 ## Signature elements
-- **Floating pill header**: logo pill (maroon square mark), menu pill with the current page as a solid maroon pill, and a controls pill.
+- **Floating pill header**: logo pill (maroon square mark), menu pill (About, Owner, Kitchen) with the current page as a solid maroon pill, and a controls pill. Data is linked from the footer.
 - **Footer**: a maroon tile with the Zad logo, a short description and the motto, the page links, and contact details from `settings.csv` (blank ones hidden), then a small copyright and sample-data line.
 - **Big stats in brackets**: e.g. `( ٩٪ )` for waste with Zad, `( ٩٧٪ )` for accuracy.
 - **Sticker badges**: tilted sand (or maroon) ovals such as "٦٢ كغ أقل من المعتاد".
@@ -48,7 +48,7 @@ Tile colours (maroon, white, sand) are brand. Data colours carry meaning only: r
 
 ## Layout
 - About and Owner are bento grids (About: 4 columns, Owner: 2 columns with answer, savings, leftovers, kitchen brief and "More details"). One column under 560–860px.
-- Kitchen: two pill tabs, Performance (before and with Zad dashboard) and How Zad predicts. Tiles in a 4-column grid; 2 columns under 980px, 1 under 560px.
+- Kitchen: one page, no tabs: the before/with Zad dashboard, then a "How Zad predicts" section. Tiles in a 4-column grid; 2 columns under 980px, 1 under 560px.
 - Owner screens: big type, one idea per tile, touch targets of at least 48px.
 - Side gutter at least 16px, using `max(16px, env(safe-area-inset-*))`.
 

@@ -1,35 +1,16 @@
-import { useRef, useState } from 'react';
-import { Donut, LineChart } from '../components/charts';
+import { LineChart } from '../components/charts';
 import { DemoFlag } from '../components/Layout';
 import { PerfDashboard } from '../components/PerfDashboard';
-import { Upcoming } from '../components/Upcoming';
 import { FEATURES, type VenueView } from '../forecast';
 import { fill, fmtDate, weekdayName } from '../i18n/format';
 import { useApp } from '../state/AppState';
-import { getKitchenTab, KITCHEN_TABS, setKitchenTab, type KitchenTab } from '../state/kitchenTab';
 import { useVenueView } from '../state/useVenueView';
 
 export function Kitchen() {
-  const { t, lang, data, setScenario } = useApp();
+  const { t, lang, data } = useApp();
   const v = useVenueView();
-  const [tab, setTab] = useState<KitchenTab>(getKitchenTab);
-  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   if (!v || !data) return <div className="wrap state">{t.noData}</div>;
   const vname = lang === 'ar' ? v.venue.nameAr : v.venue.nameEn;
-  const pick = (k: KitchenTab) => { setTab(k); setKitchenTab(k); };
-  function onKey(e: React.KeyboardEvent, i: number) {
-    const sign = document.documentElement.dir === 'rtl' ? -1 : 1;
-    let j = i;
-    if (e.key === 'ArrowRight') j = i + sign;
-    else if (e.key === 'ArrowLeft') j = i - sign;
-    else if (e.key === 'Home') j = 0;
-    else if (e.key === 'End') j = KITCHEN_TABS.length - 1;
-    else return;
-    e.preventDefault();
-    const k = KITCHEN_TABS[(j + KITCHEN_TABS.length) % KITCHEN_TABS.length];
-    pick(k);
-    tabRefs.current[k]?.focus();
-  }
 
   return (
     <div className="wrap kitchen">
@@ -39,119 +20,17 @@ export function Kitchen() {
           <p className="for">{fill(t.kFor, { d: fmtDate(lang, v.target, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) })}</p>
           <DemoFlag />
         </div>
-        <form className="scen" onSubmit={(e) => e.preventDefault()}>
-          <label className="fld">
-            <span>{t.kDay}</span>
-            <input type="date" min={v.tomorrow} value={v.target} onChange={(e) => setScenario({ target: e.target.value || null })} />
-          </label>
-          {!v.isTomorrow && <button type="button" className="linkbtn" onClick={() => setScenario({ target: null })}>{t.backTomorrow}</button>}
-        </form>
       </div>
 
-      <div className="tabs" role="tablist" aria-label={t.kTabsLabel}>
-        {KITCHEN_TABS.map((k, i) => (
-          <button key={k} ref={(el) => { tabRefs.current[k] = el; }} type="button" role="tab" id={`ktab-${k}`} aria-controls="kpanel"
-            aria-selected={tab === k} tabIndex={tab === k ? 0 : -1} onClick={() => pick(k)} onKeyDown={(e) => onKey(e, i)}>
-            {t.kTabs[k]}
-          </button>
-        ))}
-      </div>
-
-      <div className="bi" id="kpanel" role="tabpanel" aria-labelledby={`ktab-${tab}`}>
-        {tab === 'performance' && (
-          <>
-            <PerfDashboard v={v} />
-            <FunnelTile v={v} />
-            <SourcesTile v={v} />
-          </>
-        )}
-        {tab === 'predict' && (
-          <>
-            <WhyPanel v={v} />
-            <MlPanel v={v} />
-            <AccuracyTile v={v} />
-            <section className="tl span2" aria-labelledby="cal-h">
-              <h2 id="cal-h">{t.calH}</h2>
-              <p className="sub">{t.calS}</p>
-              <Upcoming v={v} compact />
-            </section>
-          </>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function FunnelTile({ v }: { v: VenueView }) {
-  const { t, n, pct } = useApp();
-  const f = v.funnel;
-  const w = (x: number) => `${Math.max((x / f.cooked) * 100, 3)}%`;
-  const row = (label: string, x: number, cls: string, of = f.cooked) => (
-    <div className="row">
-      <div className="fl"><span>{label}</span><b className="num">{n(x)} {t.kg} · {pct(x / of)}</b></div>
-      <div className={'f ' + cls} style={{ width: w(x) }} />
-    </div>
-  );
-  return (
-    <section className="tl span2" aria-labelledby="fun-h">
-      <h2 id="fun-h">{t.funnelH}</h2>
-      <p className="sub">{t.last14}</p>
-      <div className="fun">
-        {row(t.fCooked, f.cooked, 'cook')}
-        {row(t.fEaten, f.eaten, 'eat')}
-        {row(t.fLeft, f.leftover, 'left')}
-        <div className="split">
-          <div>{row(t.fDonated, f.donated, 'don', f.leftover)}</div>
-          <div>{row(t.fThrown, f.thrown, 'thr', f.leftover)}</div>
+      <div className="bi">
+        <PerfDashboard v={v} />
+        <div className="pf-title span4" id="predict">
+          <h2>{t.kTabs.predict}</h2>
         </div>
+        <WhyPanel v={v} />
+        <MlPanel v={v} />
       </div>
-    </section>
-  );
-}
-
-function SourcesTile({ v }: { v: VenueView }) {
-  const { t, n, pct } = useApp();
-  const colors = ['var(--madder)', 'var(--saffron)', 'var(--indigo)'];
-  const name = (k: string) => (k === 'overproduction' ? t.src[`overproduction_${v.venue.kind}`] : t.src[k]);
-  const total = v.sources.reduce((a, s) => a + s.kg, 0);
-  return (
-    <section className="tl span2" aria-labelledby="src-h">
-      <h2 id="src-h">{t.sourcesH}</h2>
-      <p className="sub">{t.last14} · {n(total)} {t.kg}</p>
-      <div className="donut">
-        <Donut parts={v.sources.map((s, i) => ({ value: s.kg, color: colors[i] }))} label={v.sources.map((s) => `${name(s.key)} ${pct(s.share)}`).join('، ')} />
-        <ul>
-          {v.sources.map((s, i) => (
-            <li key={s.key}><i style={{ background: colors[i] }} /><span>{name(s.key)} {pct(s.share)}</span><small className="num">{n(s.kg)} {t.kg}</small></li>
-          ))}
-        </ul>
-      </div>
-      <p className="foot">{t.srcNote}</p>
-    </section>
-  );
-}
-
-function AccuracyTile({ v }: { v: VenueView }) {
-  const { t, pct } = useApp();
-  const days = v.accuracy.days;
-  return (
-    <section className="tl span2 bracketed" aria-labelledby="acc-h">
-      <h2 id="acc-h">{t.accH}</h2>
-      <p className="sub">{t.accS}</p>
-      <p className="big2 good num"><span className="p">(</span>{pct(v.accuracy.accuracy)}<span className="p">)</span></p>
-      {days.length > 1 && (
-        <>
-          <div className="legend">
-            <span><i style={{ background: 'var(--ink)' }} />{t.actual}</span>
-            <span><i className="dash" style={{ borderColor: 'var(--palm)' }} />{t.forecast}</span>
-          </div>
-          <LineChart height={170} dates={days.map((d) => d.date)} label={t.accChartLabel} series={[
-            { name: 'a', values: days.map((d) => d.guestsActual), color: 'var(--ink)' },
-            { name: 'f', values: days.map((d) => d.guestsForecast), color: 'var(--palm)', dash: true },
-          ]} />
-        </>
-      )}
-    </section>
+    </div>
   );
 }
 

@@ -13,7 +13,6 @@ import { fill, fmtDate, weekdayName } from '../i18n/format';
 import { useApp } from '../state/AppState';
 import { href } from '../state/useRoute';
 import { useVenueView } from '../state/useVenueView';
-import { setKitchenTab } from '../state/kitchenTab';
 
 export function Owner() {
   const { t, n, pct, signedPct, lang, data, setScenario, log } = useApp();
@@ -104,7 +103,7 @@ export function Owner() {
                 {v.venue.trend !== 1 && <li>{fill(t.srcTrend, { p: signedPct((v.venue.trend - 1) * 100) })}</li>}
                 <li className="res"><Rich s={t.srcResult} v={{ n: n(v.guests) }} /></li>
               </ol>
-              <a className="note" href={href('kitchen')} onClick={() => setKitchenTab('predict')}>{t.srcMore}</a>
+              <a className="note" href={href('kitchen')}>{t.srcMore}</a>
             </div>
           </details>
           <details>

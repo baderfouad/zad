@@ -75,24 +75,6 @@ export function About() {
         </section>
       </div>
 
-      <div className="bento ab-row2">
-        <section className="tile-x t-white"><h2 className="disp">{t.problemH}</h2><p>{t.problemP}</p></section>
-        <section className="tile-x t-maroon ab-sol"><h2 className="disp">{t.solutionH}</h2><p>{t.solutionP}</p></section>
-      </div>
-
-      <div className="bento ab-steps" aria-label={t.howH}>
-        {t.steps.map((s, i) => (
-          <section key={i} className={'tile-x ' + (i === 1 ? 't-sand' : 't-white')}>
-            <span className="n num" aria-hidden="true">{n(i + 1)}</span>
-            <h2 className="disp" style={{ fontSize: '1.35rem' }}>{s.h}</h2>
-            <p className={i === 1 ? '' : 'hint'}>{s.p}</p>
-          </section>
-        ))}
-      </div>
-
-      <div className="bento ab-one">
-        <section className="tile-x t-white"><h2 className="disp">{t.visionH}</h2><p className="hint">{t.visionLine}</p></section>
-      </div>
     </div>
   );
 }

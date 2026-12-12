@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { WasteChart } from './charts';
-import { IcBin, IcChart, IcCoin, IcHeart, IcPerson, IcPot, IcTarget } from './Icons';
+import { IcBin, IcChart, IcCoin, IcPerson, IcPot, IcTarget } from './Icons';
 import { perfSummary } from '../data/derive';
 import { numSetting } from '../data';
 import type { VenueView } from '../forecast';
@@ -101,7 +101,7 @@ export function PerfDashboard({ v }: { v: VenueView }) {
 
       </div>
 
-      <Card icon={<IcCoin />} title={t.pfMoneyH} meta={t.pfMoneyS} className="span2">
+      <Card icon={<IcCoin />} title={t.pfMoneyH} meta={t.pfMoneyS} className="span3">
         <div className="pf-money">
           <div><span>{t.before}</span><b className="num bad">{n(p.before.wasteQar)}<small>{t.qar}</small></b></div>
           <div><span>{t.after}</span><b className="num good">{n(p.with.wasteQar)}<small>{t.qar}</small></b><Change rel={p.change.wasteQar} /></div>
@@ -123,14 +123,6 @@ export function PerfDashboard({ v }: { v: VenueView }) {
         <p className="pf-cap">{t.pfAccS}</p>
       </Card>
 
-      <Card icon={<IcHeart />} title={t.pfDonH}>
-        <p className="pf-big num good">{n(p.donatedKg)}<small>{t.kg}</small></p>
-        <p className="pf-cap">{t.pfDonated} · {fill(t.pfMeals, { n: n(p.donatedMeals) })}</p>
-        <div className="pf-split" aria-hidden="true">
-          <i className="don" style={{ flex: p.donatedKg }} /><i className="thr" style={{ flex: p.thrownKg }} />
-        </div>
-        <p className="pf-cap">{t.pfThrown}: {n(p.thrownKg)} {t.kg} · {fill(t.pfDonS, { n: n(p.with.days) })}</p>
-      </Card>
     </>
   );
 }
